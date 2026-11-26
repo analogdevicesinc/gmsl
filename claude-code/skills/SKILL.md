@@ -1,6 +1,7 @@
 ---
 name: gmsl-camera-pipeline
 description: Set up a GMSL camera (ADI deserializer + serializers + camera sensors) and get a live video feed on a Raspberry Pi 4/5, an NXP i.MX board running the NXP BSP (FRDM-IMX95-PRO tested), or another Linux board (best effort) — from a single prompt. Finds the board on the network, identifies it, asks for the hardware, builds the ADI GMSL drivers against the board's kernel when they are missing, generates and installs the device tree, configures the media pipeline, checks frames and starts a viewer on the board. With no board ready, it builds a Linux kernel or drivers with ADI GMSL support and flashes an SD card (Raspberry Pi, NXP) or the eMMC (NXP, with uuu). Use when the user mentions GMSL camera setup, a GMSL video feed, MAX96724, MAX96716A, MAX9296A, MAX96712, MAX96792A, MAX96717, MAX9295A or MAX96793, deploying a camera device tree or overlay to a board, building a kernel or drivers with ADI GMSL support, or flashing an SD card or eMMC for a GMSL camera on a Raspberry Pi or NXP i.MX board.
+compatibility: "Needs a Linux or WSL2 host with network access (clones the kernel and ADI driver sources, downloads Raspberry Pi OS or NXP images) and sudo on the host (root privileges to prepare images and write the SD card), plus SSH access to the board, where it also runs commands with sudo."
 ---
 
 # GMSL camera setup
@@ -702,7 +703,7 @@ repeat with `SUDO_ASKPASS=/tmp/gmsl_askpass sudo -A rm -rf ...` only for what re
    (`*-raspios-*-gmsl.img`, rpi/3 Step 8, already written to the card), `kernel-build.log`,
    `env_backup_*.bin`. Entries that
    existed before the run (a tree this run reused) are never deleted. If this run created
-   nothing there, skip this step. Otherwise delete the created entries without asking: once the
+   nothing there, skip this step. Otherwise delete the created entries: once the
    medium is written and the board set up, nothing needs them. Before deleting: list them with
    their sizes for the final message (`du -sh <work_dir>/<entry>`); with `verbosity` = `verbose`,
    check that what §Verbose mode §What to save takes from them (build logs, the driver patches
@@ -719,8 +720,8 @@ repeat with `SUDO_ASKPASS=/tmp/gmsl_askpass sudo -A rm -rf ...` only for what re
    (`env_backup_*.bin`) out first (step 0).
 5a. **Windows-side uuu folder** (only if `uuu_win_dir` is set and exists, nxp/4 §eMMC with uuu):
    it holds only copies (`uuu.exe` from `<work_dir>/uuu/`, the `imx-boot` file and the image from
-   `<work_dir>/nxp-image/`, several GB), which nothing needs after the flash. Delete it without
-   asking. With `verbosity` = `verbose`, first copy into `<run_dir>/host/` whatever §Verbose mode
+   `<work_dir>/nxp-image/`, several GB), which nothing needs after the flash. Delete it.
+   With `verbosity` = `verbose`, first copy into `<run_dir>/host/` whatever §Verbose mode
    §What to save needs from it (any log uuu wrote there; nxp/4 already writes its output to
    `<run_dir>/host/uuu.log`) and its file list (`ls -l <uuu_win_dir> > <run_dir>/host/uuu_folder.txt`);
    never the program or the image copies. Then:
