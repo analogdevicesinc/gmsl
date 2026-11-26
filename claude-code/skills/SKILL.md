@@ -2,6 +2,10 @@
 name: gmsl-camera-pipeline
 description: Set up a GMSL camera (ADI deserializer + serializers + camera sensors) and get a live video feed on a Raspberry Pi 4/5, an NXP i.MX board running the NXP BSP (FRDM-IMX95-PRO tested), or another Linux board (best effort) — from a single prompt. Finds the board on the network, identifies it, asks for the hardware, builds the ADI GMSL drivers against the board's kernel when they are missing, generates and installs the device tree, configures the media pipeline, checks frames and starts a viewer on the board. With no board ready, it builds a Linux kernel or drivers with ADI GMSL support and flashes an SD card (Raspberry Pi, NXP) or the eMMC (NXP, with uuu). Use when the user mentions GMSL camera setup, a GMSL video feed, MAX96724, MAX96716A, MAX9296A, MAX96712, MAX96792A, MAX96717, MAX9295A or MAX96793, deploying a camera device tree or overlay to a board, building a kernel or drivers with ADI GMSL support, or flashing an SD card or eMMC for a GMSL camera on a Raspberry Pi or NXP i.MX board.
 compatibility: "Needs a Linux or WSL2 host with network access (clones the kernel and ADI driver sources, downloads Raspberry Pi OS or NXP images) and sudo on the host (root privileges to prepare images and write the SD card), plus SSH access to the board, where it also runs commands with sudo."
+metadata:
+  displayName: GMSL Camera Pipeline (ADI DataX™)
+  version: 1.0.0
+  owner: Tudor Cristea
 ---
 
 # GMSL camera setup
